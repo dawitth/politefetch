@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "politefetch"
+version = "0.1.0"
+description = "A tiny, polite Python scraper kit: robots.txt, per-host rate limits, jittered retries, caching, and row-level provenance logs."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "dawitth" }]
+keywords = ["scraping", "crawler", "robots.txt", "rate-limit", "provenance", "ethics"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+]
+dependencies = []
+
+[project.optional-dependencies]
+extract = ["beautifulsoup4>=4.12"]
+ssl = ["certifi>=2023.7.22"]
+dev = ["beautifulsoup4>=4.12", "certifi>=2023.7.22"]
+
+[project.scripts]
+politefetch = "politefetch.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["politefetch*"]
